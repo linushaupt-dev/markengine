@@ -1,0 +1,16 @@
+company_id,round_date,instrument,amount,cap_or_pre_money,source_url,notes,stage,sector
+1,2022-01-15,priced,1000000,4000000,synthetic://test,SYNTHETIC test data only,seed,software
+1,2023-03-01,priced,5000000,20000000,synthetic://test,SYNTHETIC test data only,series_a,software
+1,2024-06-01,priced,10000000,50000000,synthetic://test,SYNTHETIC test data only,series_b,software
+2,2022-02-01,safe,500000,5000000,synthetic://test,SYNTHETIC test data only,pre_seed,biotech
+2,2023-02-01,priced,2000000,8000000,synthetic://test,SYNTHETIC test data only,seed,biotech
+3,2022-05-01,priced,2000000,8000000,synthetic://test,SYNTHETIC test data only,seed,hardware
+3,2023-05-01,priced,3000000,6000000,synthetic://test,SYNTHETIC test data only,seed,hardware
+4,2023-01-01,safe,250000,4000000,synthetic://test,SYNTHETIC test data only,pre_seed,fintech
+5,2021-09-01,priced,1500000,6000000,synthetic://test,SYNTHETIC test data only,seed,consumer
+5,2022-09-01,priced,4000000,16000000,synthetic://test,SYNTHETIC test data only,series_a,consumer
+5,2023-09-01,priced,3000000,20000000,synthetic://test,SYNTHETIC test data only,series_a,consumer
+6,2022-03-01,safe,300000,6000000,synthetic://test,SYNTHETIC test data only,seed,software
+6,2022-12-01,safe,600000,10000000,synthetic://test,SYNTHETIC test data only,seed,software
+7,2022-01-01,priced,1000000,4000000,synthetic://test,SYNTHETIC test data only,,
+7,2023-01-01,priced,2000000,5000000,synthetic://test,SYNTHETIC test data only,,

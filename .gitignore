@@ -1,0 +1,20 @@
+# local data and outputs
+data/
+reports/
+logs/
+.cache/
+*.db
+*.sqlite
+
+# secrets and local settings
+.env
+.env.*
+!.env.example
+.claude/
+
+# tooling
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.DS_Store

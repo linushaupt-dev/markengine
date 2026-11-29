@@ -1,0 +1,61 @@
+# Editable model configuration. Stages and sectors are the allowed values for
+# labeled_rounds.csv. Every number marked PLACEHOLDER is an unfitted assumption chosen
+# so the code can run. Settings marked CHOSEN were also picked by judgement and not fitted.
+# None of either kind is data and none has been validated. The code holds further chosen
+# values that are not in this file.
+
+stages: [pre_seed, seed, series_a, series_b, series_c_plus]
+sectors: [software, biotech, hardware, fintech, consumer, energy, other]
+
+# Baseline: "next round equals last round". post_money uses pre money plus amount for
+# priced rounds and the cap for SAFEs. pre_money uses the stored cap_or_pre_money as is.
+# CHOSEN
+baseline_value_basis: post_money
+
+engine:
+  # Levers are off until a backtest shows they help. The report says which ones were kept
+  # on the selection rounds and how that did on the final test. Order matters: drift_index, then range_widening, then signal.
+  levers:
+    drift_index: false
+    range_widening: false
+    signal: false
+  signal_cap: 0.10            # CHOSEN a, the cap on the signal adjustment (1 + a * s)
+  drift_shrink_years: 3.0     # PLACEHOLDER pseudo exposure that shrinks drift toward its parent
+  z: 1.2816                   # CHOSEN 80 percent range
+  sigma_default: 0.9          # PLACEHOLDER used when the last round has no stage
+  sigma_by_stage:             # PLACEHOLDER annual log volatility by stage
+    pre_seed: 1.0
+    seed: 0.9
+    series_a: 0.7
+    series_b: 0.6
+    series_c_plus: 0.5
+  min_months: 1.0             # CHOSEN floor on months since last round for range width
+  # CHOSEN. Index grade: A, B, C need at least this many fitted round pairs in the stage and
+  # sector group, otherwise D.
+  index_grade_min_pairs: [30, 15, 5]
+  # CHOSEN (age thresholds and quality offsets). Grade A to D. Start from the data quality offset, then add one notch per age
+  # threshold exceeded (months since the last round).
+  grade_age_months: [12, 24, 36]
+  quality_offset:
+    disclosed: 0   # a disclosed price from a labeled round
+    inferred: 1    # inferred from Form D amount sold
+    unknown: 3
+
+# CHOSEN (all three numbers). Time split. The latest test_fraction of scoreable rounds is the final test. The
+# selection_fraction before it is used to choose levers. The rest is training.
+backtest:
+  test_fraction: 0.3
+  selection_fraction: 0.2
+  min_test_n: 20
+
+# Form D inference: implied post money = amount sold / sold_fraction of the first bucket
+# whose max_amount is at least the amount sold. PLACEHOLDER fractions, edit freely. They are
+# assumptions about typical dilution and are not estimated from any data in this project.
+# The max_amount bucket limits are CHOSEN too.
+inference:
+  buckets:
+    - {max_amount: 500000, sold_fraction: 0.15}
+    - {max_amount: 2000000, sold_fraction: 0.20}
+    - {max_amount: 10000000, sold_fraction: 0.20}
+    - {max_amount: 50000000, sold_fraction: 0.15}
+    - {max_amount: null, sold_fraction: 0.10}
